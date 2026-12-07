@@ -1,0 +1,130 @@
+header nav.journey-header {
+  display: flex;
+  flex-flow: row nowrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-block: 10px 6px;
+}
+
+.journey-header .brand { white-space: nowrap; }
+.journey-header .nav-book { margin: 0; white-space: nowrap; }
+.section-picker {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 10px;
+  width: min(1180px, calc(100% - 30px));
+  margin: 0 auto;
+  padding-bottom: 6px;
+}
+
+.section-picker select {
+  min-width: 0;
+  width: 100%;
+  min-height: 36px;
+  padding: 3px 4px;
+  border: 0;
+  border-radius: 4px;
+  color: #25312b;
+  background: transparent;
+  font: inherit;
+  font-size: .82rem;
+  font-weight: 650;
+}
+
+.section-picker .progress-track { grid-column: 1 / -1; }
+.section-picker [data-journey-stage] { font-size: .73rem; color: #47534b; }
+.section-picker [data-journey-stage]:empty { display: none; }
+.case-details, .offers, .case-intro, .energy-wrap, .heart-project,
+#rule-address, #rule-tone, #rule-approval { scroll-margin-top: 0; }
+.journey-progress {
+  display: block;
+  width: 100%;
+  height: 3px;
+  border: 0;
+  border-radius: 3px;
+  appearance: none;
+  background: #e4e9e4;
+  color: #596a60;
+  accent-color: #596a60;
+}
+
+.journey-progress::-webkit-progress-bar { background: #e4e9e4; border-radius: 3px; }
+.journey-progress::-webkit-progress-value { background: #596a60; border-radius: 3px; }
+.journey-progress::-moz-progress-bar { background: #596a60; border-radius: 3px; }
+.page-agenda .wayfinder { margin-bottom: 10px; }
+.page-agenda .wayfinder h2 { font: inherit; font-weight: 750; margin: 0 0 5px; }
+.page-agenda .wayfinder p { min-height: 3.2em; }
+.page-agenda .wayfinder .wayfinder-stage { display: block; margin: 0 0 4px; color: #42604f; font-size: .73rem; font-weight: 750; }
+.page-agenda .wayfinder .wayfinder-stage:empty { display: none; }
+.page-agenda .journey-progress { margin: 8px 0 0; }
+.page-agenda nav { display: grid; width: auto; margin: 0; padding: 0; gap: 0; }
+.page-agenda a { padding: 5px 6px; border-radius: 4px; }
+.page-agenda a[aria-current] { background: #e9eee9; }
+.page-agenda .agenda-nested { padding-left: 15px; }
+.section-picker select:focus-visible, .page-agenda a:focus-visible, .demo-journey a:focus-visible,
+.journey-actions a:focus-visible, .section-next a:focus-visible { outline: 2px solid #6c36b4; outline-offset: 3px; }
+
+.demo-journey {
+  display: flex;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  align-items: center;
+  margin-block: 0 16px;
+  padding: 0;
+}
+
+.demo-journey a, .journey-actions a, .section-next a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-underline-offset: .23em;
+  overflow-wrap: anywhere;
+}
+
+.demo-journey a {
+  padding-inline: 5px;
+  border-bottom: 2px solid transparent;
+  text-decoration: underline;
+  text-decoration-color: #70837a;
+  font-weight: 650;
+}
+
+.demo-journey a[aria-current="step"] { border-color: #506359; color: #25312b; background: #e9eee9; text-decoration: none; }
+.journey-actions { display: flex; flex-wrap: wrap; gap: 0 20px; margin-block: 12px 0; }
+.journey-actions a, .section-next a { font-weight: 650; }
+.phase .journey-actions a { color: inherit; }
+.section-next { margin-block: 14px 0; }
+.energy-journey-intro { margin-block: 14px 0; }
+.energy-journey-intro p { margin-block: 0 6px; }
+
+@media (min-width: 1260px) {
+  .section-picker { display: none; }
+  .page-agenda { width: 148px; }
+}
+
+@media (max-width: 540px) {
+  header nav.journey-header { padding-block-start: 7px; }
+  .journey-header .nav-book { padding: 6px 8px; }
+  .section-picker [data-journey-stage] { max-width: 100px; text-align: right; }
+  .demo-journey { gap: 0 8px; }
+  .to-top { position: static; margin: 8px 15px 15px auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .journey-progress, .section-picker, .demo-journey { transition: none; animation: none; }
+}
+
+/* E-Mail Assistant: Kundennutzen zuerst, danach Analyse und Gestaltung. */
+#email-demo .email-demo-intro { padding-bottom: 4px; }
+#email-demo .email-demo-intro .demo-journey { margin-bottom: 10px; }
+#email-demo .demo-journey a {
+  border-bottom-color: var(--step-color);
+  color: var(--step-ink);
+}
+#email-demo .demo-journey a[aria-current="step"] { background: var(--step-wash); }
+#email-demo .demo-journey a[href="#vereinfachen"] { --step-color:#B4F46D; --step-ink:#426a29; --step-wash:#edf5e6; }
+#email-demo .demo-journey a[href="#analyse"] { --step-color:#A855F7; --step-ink:#7332b2; --step-wash:#f5ecfb; }
+#email-demo .demo-journey a[href="#gestalten"] { --step-color:#22D3EE; --step-ink:#08798d; --step-wash:#e8f7f8; }
