@@ -171,7 +171,8 @@ main > :is(#usecases, #expertise, #projekte, #publikationen, #ueber, #kontakt) h
   align-items: center;
   gap: clamp(24px, 4vw, 62px);
 }
-#startangebot .hero-with-image h1 { font-size: clamp(36px, 4.1vw, 66px); }
+#startangebot .hero-with-image { --hero-claim-size: clamp(32px, 4.6vw, 68px); }
+#startangebot .hero-with-image h1 { font-size: var(--hero-claim-size); }
 .hero-landscape { margin: 0; min-width: 0; }
 .hero-landscape img { display: block; width: 100%; height: auto; }
 @media (max-width: 760px) {
@@ -182,19 +183,40 @@ main > :is(#usecases, #expertise, #projekte, #publikationen, #ueber, #kontakt) h
 @media (min-width: 761px) {
   #startangebot { padding-block: clamp(36px, 7svh, 84px); }
   #startangebot .hero-with-image {
-    grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+    grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+    column-gap: clamp(32px, 5vw, 78px);
     align-items: stretch;
   }
   #startangebot .hero-with-image h1 { margin-top: 0; }
   #startangebot .hero-with-image .claim-key { margin-bottom: 0; }
-  .hero-landscape { position: relative; }
-  .hero-landscape img {
+  #startangebot .hero-copy { max-width: none; }
+  #startangebot { container-type: inline-size; }
+  #startangebot .hero-with-image { position: relative; }
+  #startangebot .hero-claim-line:last-child {
+    width: max-content;
+    anchor-name: --hero-claim-end;
+  }
+  .hero-landscape {
     position: absolute;
-    inset: 0;
+    inset-block: calc(var(--hero-claim-size) * .12) 0;
+    left: 62%;
+    left: calc(anchor(--hero-claim-end right) + clamp(16px, 2vw, 32px));
+    right: calc(-1 * max(36px, (100cqw - 1200px) / 2));
+  }
+  .hero-landscape img {
     height: 100%;
     object-fit: cover;
-    object-position: 55% center;
+    object-position: left center;
   }
 }
 
 #startangebot .hero-copy > .profile-signature { margin-top: 24px; }
+
+#startangebot .hero-claim-line { display: block; white-space: nowrap; }
+@media (max-width: 760px) {
+  #startangebot .hero-with-image h1 { font-size: clamp(23px, 7.5vw, 54px); }
+}
+
+#startangebot h1 .claim-mark { text-decoration: none; }
+#startangebot h1 .claim-mark::after { content: none; }
+#startangebot h1, #startangebot h1 span { text-decoration: none !important; }
