@@ -175,48 +175,37 @@ main > :is(#usecases, #expertise, #projekte, #publikationen, #ueber, #kontakt) h
 #startangebot .hero-with-image h1 { font-size: var(--hero-claim-size); }
 .hero-landscape { margin: 0; min-width: 0; }
 .hero-landscape img { display: block; width: 100%; height: auto; }
-@media (max-width: 760px) {
+@media (max-width: 800px) {
   #startangebot .hero-with-image { grid-template-columns: minmax(0, 1fr); }
   #startangebot .hero-with-image h1 { font-size: clamp(34px, 8.3vw, 56px); }
 }
 
-@media (min-width: 761px) {
+@media (min-width: 801px) {
   #startangebot { padding-block: clamp(36px, 7svh, 84px); }
   #startangebot .hero-with-image {
-    grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
-    column-gap: clamp(32px, 5vw, 78px);
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    column-gap: clamp(20px, 2.5vw, 42px);
     align-items: stretch;
   }
   #startangebot .hero-with-image h1 { margin-top: 0; }
   #startangebot .hero-with-image .claim-key { margin-bottom: 0; }
   #startangebot .hero-copy { max-width: none; }
   #startangebot { container-type: inline-size; }
-  #startangebot .hero-with-image { position: relative; }
-  #startangebot .hero-claim-line:last-child {
-    width: max-content;
-    anchor-name: --hero-claim-end;
-  }
   .hero-landscape {
-    position: absolute;
-    inset-block: calc(var(--hero-claim-size) * .12) 0;
-    left: 62%;
-    left: calc(anchor(--hero-claim-end right) + clamp(16px, 2vw, 32px));
-    right: calc(-1 * max(36px, (100cqw - 1200px) / 2));
+    position: relative;
+    align-self: stretch;
+    margin-top: calc(var(--hero-claim-size) * .12);
+    margin-right: calc(-1 * max(36px, (100cqw - 1200px) / 2));
   }
   .hero-landscape img {
+    position: absolute;
+    inset: 0;
     height: 100%;
-    object-fit: cover;
-    object-position: left center;
+    object-fit: fill;
   }
-}
-
-#startangebot .hero-copy > .profile-signature { margin-top: 24px; }
-
-#startangebot .hero-claim-line { display: block; white-space: nowrap; }
-@media (max-width: 760px) {
-  #startangebot .hero-with-image h1 { font-size: clamp(23px, 7.5vw, 54px); }
 }
 
 #startangebot h1 .claim-mark { text-decoration: none; }
 #startangebot h1 .claim-mark::after { content: none; }
 #startangebot h1, #startangebot h1 span { text-decoration: none !important; }
+#startangebot h1 .hero-strength { display: inline !important; color: #4b8c20; }
